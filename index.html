@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>PETROPERÚ Conecta</title>
+  <meta name="description" content="Prototipo académico de PETROPERÚ Conecta para transportistas, empresarios y conductores particulares.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Inicio de PETROPERÚ Conecta">PETROPERÚ CONECTA</a>
+      <nav class="profiles" aria-label="Selecciona tu perfil">
+        <button class="profile active transportista" type="button" data-screen="transportista" aria-pressed="true">Transportista</button>
+        <button class="profile empresario" type="button" data-screen="empresario" aria-pressed="false">Empresario</button>
+        <button class="profile conductor" type="button" data-screen="conductor" aria-pressed="false">Conductor</button>
+      </nav>
+    </header>
+
+    <section class="screen active" id="transportista" aria-labelledby="transportista-title">
+      <div class="panel">
+        <h1 id="transportista-title">Encuentra combustible en tu ruta</h1>
+        <p class="intro">Consulta estaciones, precios y disponibilidad.</p>
+        <form id="route-form">
+          <label class="route-input">
+            <span class="location-icon" aria-hidden="true">⌖</span>
+            <span class="visually-hidden">Destino o ruta</span>
+            <input id="destination" type="text" placeholder="Ingresar destino o ruta..." required>
+          </label>
+          <section class="card stations">
+            <h2>Estaciones cercanas</h2>
+            <div class="map-placeholder" role="img" aria-label="Mapa ilustrativo de estaciones disponibles">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 12 17 7l14 5 12-5v29l-12 5-14-5-12 5V12Z"/><path d="M17 7v29M31 12v29"/></svg>
+              <span>Mapa de estaciones disponibles</span>
+            </div>
+            <div class="station">
+              <div><strong>Estación A</strong><p>Precio y distancia de referencia</p></div>
+              <span class="available">Disponible</span>
+            </div>
+            <p id="route-result" class="feedback" aria-live="polite"></p>
+          </section>
+          <button class="primary" type="submit">Consultar estaciones</button>
+        </form>
+        <p class="assistant"><span class="assistant-icon" aria-hidden="true">▣</span> Asistente IA: encuentra una estación según tu ruta.</p>
+        <div id="route-assistant" class="assistant-response" aria-live="polite" hidden></div>
+      </div>
+    </section>
+
+    <section class="screen" id="empresario" aria-labelledby="empresario-title">
+      <div class="panel">
+        <h1 id="empresario-title">Solicitud de abastecimiento</h1>
+        <p class="intro">Completa los datos de tu empresa y registra tu solicitud.</p>
+        <form id="supply-form">
+          <section class="card company-card">
+            <h2>Datos de la empresa</h2>
+            <label class="form-field">Nombre de la empresa
+              <input id="company" type="text" placeholder="Ingresar nombre..." required>
+            </label>
+            <label class="form-field">Tipo de combustible
+              <select id="fuel" required>
+                <option value="">Seleccionar producto...</option>
+                <option>Diésel</option>
+                <option>Gasohol regular</option>
+                <option>Gasohol premium</option>
+                <option>GLP</option>
+              </select>
+            </label>
+            <label class="form-field">Volumen requerido
+              <input id="volume" type="number" min="1" placeholder="Ingresar cantidad..." required>
+            </label>
+            <h2 class="documents-title">Documentos requeridos</h2>
+            <label class="document-check"><input id="documents" type="checkbox"> <span>Documentos adjuntos</span></label>
+          </section>
+          <section class="assistant-card">
+            <h2><span class="assistant-icon" aria-hidden="true">▣</span> Asistente inteligente</h2>
+            <p>Revisa si falta algún dato o documento antes de enviar.</p>
+            <p id="supply-feedback" class="feedback" aria-live="polite"></p>
+          </section>
+          <button class="primary" type="submit">Revisar y enviar solicitud</button>
+        </form>
+        <p id="supply-status" class="status" aria-live="polite">Estado: pendiente de confirmación</p>
+      </div>
+    </section>
+
+    <section class="screen" id="conductor" aria-labelledby="conductor-title">
+      <div class="panel">
+        <h1 id="conductor-title">Encuentra el combustible adecuado</h1>
+        <p class="intro">Conoce las opciones para tu vehículo.</p>
+        <form id="vehicle-form">
+          <section class="card vehicle-card">
+            <h2>Datos de tu vehículo</h2>
+            <label class="form-field">Marca y modelo
+              <input id="vehicle" type="text" placeholder="Seleccionar vehículo..." required>
+            </label>
+            <label class="form-field">Tipo de motor
+              <select id="engine" required>
+                <option value="">Seleccionar tipo...</option>
+                <option>Gasolina</option>
+                <option>Diésel</option>
+                <option>Híbrido</option>
+                <option>GLP / GNV</option>
+              </select>
+            </label>
+          </section>
+          <section class="card recommendation-card">
+            <h2>Recomendación inteligente</h2>
+            <div class="recommended-fuel"><span class="pump-icon" aria-hidden="true">♧</span><strong>Combustible recomendado</strong></div>
+            <p id="fuel-advice">Consulta el manual del fabricante y compara las alternativas.</p>
+            <p id="vehicle-feedback" class="feedback" aria-live="polite"></p>
+          </section>
+          <button class="primary" type="submit">Comparar combustibles</button>
+        </form>
+        <p class="assistant"><span class="assistant-icon" aria-hidden="true">▣</span> Asistente IA: explica las diferencias entre combustibles.</p>
+      </div>
+    </section>
+
+    <footer>Prototipo académico. La información y las respuestas del asistente son demostrativas; no se realizan operaciones comerciales reales.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
