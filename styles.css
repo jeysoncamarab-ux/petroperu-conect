@@ -1,0 +1,80 @@
+:root {
+  --azul: #203653;
+  --rojo: #df2629;
+  --rojo-hover: #c91f24;
+  --panel: #f0f3f6;
+  --texto: #17191d;
+  --secundario: #526176;
+  --borde: #dedfe2;
+  --verde: #07863e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: var(--texto);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.app { width: min(100% - 32px, 900px); margin: 28px auto 36px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 16px; }
+.brand { color: var(--texto); font-size: 16px; font-weight: 700; text-decoration: none; }
+.profiles { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 7px; }
+.profile { border: 0; border-radius: 18px; padding: 6px 12px; cursor: pointer; font: inherit; background: #edf0f3; color: var(--azul); }
+.profile.transportista { background: #d8f2e2; color: #07863e; }
+.profile.empresario { background: #e4f0ff; color: #1674cd; }
+.profile.conductor { background: #eee3ff; color: #7742b5; }
+.profile.active { outline: 2px solid currentColor; outline-offset: 1px; }
+.screen { display: none; padding: 14px; border: 1px solid var(--borde); border-radius: 13px; background: #fff; }
+.screen.active { display: block; }
+.panel { padding: 18px 14px 14px; border-radius: 10px; background: var(--panel); }
+h1 { margin: 0 0 8px; color: var(--azul); font-size: 19px; font-weight: 700; }
+.intro { margin: 0 0 8px; color: var(--secundario); font-size: 13px; }
+.card { padding: 10px; border-radius: 10px; background: #fff; }
+h2 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
+#route-form, #supply-form, #vehicle-form { display: grid; gap: 9px; }
+.route-input { display: flex; align-items: center; gap: 10px; min-height: 47px; padding: 0 11px; border-radius: 10px; background: #fff; }
+.location-icon { color: var(--rojo); font-size: 22px; line-height: 1; }
+.route-input input { width: 100%; height: 44px; border: 0; outline: 0; background: transparent; font-size: 16px; }
+input, select { color: #314158; font: inherit; }
+input::placeholder { color: #58677d; opacity: 1; }
+.map-placeholder { display: flex; height: 112px; flex-direction: column; align-items: center; justify-content: center; gap: 9px; margin: 4px 0 8px; border-radius: 9px; background: #dce6ed; color: var(--secundario); }
+.map-placeholder svg { width: 34px; height: 34px; fill: none; stroke: #526176; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.station { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.station strong { font-size: 16px; }
+.station p { margin: 6px 0 0; color: var(--secundario); font-size: 13px; }
+.available { color: var(--verde); font-weight: 600; }
+.primary { min-height: 47px; width: 100%; border: 0; border-radius: 9px; background: var(--rojo); color: white; cursor: pointer; font-size: 16px; font-weight: 700; }
+.primary:hover { background: var(--rojo-hover); }
+.assistant { display: flex; align-items: center; gap: 9px; margin: 12px 2px 0; color: #46566d; font-size: 13px; }
+.assistant-icon { color: var(--rojo); font-weight: 700; }
+.assistant-response { margin-top: 8px; padding: 9px 11px; border: 1px solid var(--borde); border-radius: 8px; background: #fff; color: var(--azul); font-size: 13px; }
+.company-card, .vehicle-card { padding: 10px 8px; }
+.form-field { display: grid; gap: 5px; margin: 9px 0; color: #65758c; font-size: 12px; }
+.form-field input, .form-field select { width: 100%; height: 34px; padding: 0 8px; border: 1px solid var(--borde); border-radius: 7px; background: #fff; font-size: 12px; }
+.documents-title { margin-top: 8px; }
+.document-check { display: flex; align-items: center; gap: 7px; margin-top: 7px; color: #46566d; font-size: 12px; }
+.document-check input { width: 16px; height: 16px; accent-color: var(--verde); }
+.assistant-card { padding: 10px 9px; border-radius: 9px; background: #fff0e7; }
+.assistant-card h2 { margin-bottom: 5px; font-size: 14px; }
+.assistant-card p { margin: 0; color: var(--secundario); font-size: 12px; }
+.assistant-card .feedback { margin-top: 5px; color: var(--azul); }
+.status { margin: 6px 1px 0; color: var(--verde); font-size: 12px; }
+.recommendation-card { padding: 10px 8px; }
+.recommended-fuel { display: flex; align-items: center; gap: 9px; font-size: 16px; }
+.pump-icon { color: var(--rojo); font-size: 25px; }
+.recommendation-card p { margin: 3px 0 0; color: var(--secundario); font-size: 12px; }
+.feedback { margin: 7px 0 0; color: var(--azul); font-size: 12px; }
+footer { margin: 12px 8px 0; color: #778398; text-align: center; font-size: 11px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #8bb8ed; outline-offset: 2px; }
+@media (max-width: 600px) {
+  .app { width: min(100% - 20px, 900px); margin: 14px auto; }
+  .topbar { align-items: flex-start; flex-direction: column; }
+  .profiles { justify-content: flex-start; }
+  .screen { padding: 9px; }
+  .panel { padding: 14px 10px; }
+  .map-placeholder { height: 100px; }
+}
